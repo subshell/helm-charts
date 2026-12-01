@@ -25,7 +25,7 @@ resources:
 # startupProbe.timeoutSeconds Number of seconds after which the probe times out. Defaults to 1 second.
 startupProbe:
   httpGet:
-    # startupProbe.httpGet.path Path to access on the HTTP server.
+    # startupProbe.httpGet.path Path to access on the HTTP server, relative to the app's context path.
     path: /actuator/health/liveness
     # startupProbe.httpGet.port Name or number of the port to access on the container.
     port: http
@@ -38,7 +38,7 @@ startupProbe:
 # livenessProbe.timeoutSeconds Number of seconds after which the probe times out. Defaults to 1 second.
 livenessProbe:
   httpGet:
-    # livenessProbe.httpGet.path Path to access on the HTTP server.
+    # livenessProbe.httpGet.path Path to access on the HTTP server, relative to the app's context path.
     path: /actuator/health/liveness
     # livenessProbe.httpGet.port Name or number of the port to access on the container.
     port: http
@@ -52,7 +52,7 @@ livenessProbe:
 # readinessProbe.timeoutSeconds Number of seconds after which the probe times out. Defaults to 1 second.
 readinessProbe:
   httpGet:
-    # readinessProbe.httpGet.path Path to access on the HTTP server.
+    # readinessProbe.httpGet.path Path to access on the HTTP server, relative to the app's context path.
     path: /actuator/health/readiness
     # readinessProbe.httpGet.port Name or number of the port to access on the container.
     port: http
