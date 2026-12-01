@@ -31,6 +31,7 @@ spec:
           {{- range $appKey := (include "planr-tools.app-keys" $ | fromYaml).keys }}
           {{- $component := index $.Values.applications $appKey }}
           {{- if $component.enabled }}
+          {{- /* Apps serve under their exposure path (servlet context path), so we match here for the corresponding backend */}}
           - path: {{ $component.exposure.path | quote }}
             pathType: Prefix
             backend:

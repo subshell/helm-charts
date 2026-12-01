@@ -26,7 +26,7 @@ Expected keys:
 
 ### Path prefixes
 
-All apps share one hostname and are routed by `exposure.path`. Apps under a path prefix also serve under it (`SERVER_SERVLET_CONTEXT_PATH`), so routes need no rewrite, and redirects, OpenAPI documentation, probes and the GCP health check keep the prefix.
+All apps share one hostname and are routed by `exposure.path`. Apps under a path prefix also serve under it (`SERVER_SERVLET_CONTEXT_PATH`), so routes need no rewrite, and redirects and the OpenAPI documentation keep the prefix. Probes and the GCP health check are set per app and include the prefix in their paths.
 
 ## Example values.yaml
 

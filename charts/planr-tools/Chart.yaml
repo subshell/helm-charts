@@ -11,7 +11,7 @@ annotations:
     - kind: changed
       description: "The Ingress no longer needs nginx regex paths and rewrite-target."
     - kind: changed
-      description: "gcp.healthCheck.port defaults to each app's serving port instead of 8080."
+      description: "Probes and the GCP health check path and port are set per app (applications.*), so each app has its own paths and port."
 sources:
   - https://github.com/subshell/helm-charts/tree/main/charts/planr-tools
 home: https://gitlab.com/subshell/kunden/planr-tools

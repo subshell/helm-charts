@@ -112,9 +112,21 @@ tests:
           content:
             name: SERVER_SERVLET_CONTEXT_PATH
             value: /feed
+
+  - it: should use configured probes as they are, e.g. on a separate management port
+    documentIndex: 1
+    set:
+      applications.feed.readinessProbe:
+        httpGet:
+          path: /actuator/health/readiness
+          port: 9090
+    asserts:
       - equal:
-          path: spec.template.spec.containers[0].readinessProbe.httpGet.path
-          value: /feed/actuator/health/readiness
+          path: spec.template.spec.containers[0].readinessProbe
+          value:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 9090
 
   - it: should mount the application config
     documentIndex: 0

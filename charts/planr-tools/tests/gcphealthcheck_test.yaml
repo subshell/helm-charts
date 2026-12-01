@@ -82,11 +82,16 @@ tests:
           count: 2
       - notFailedTemplate: {}
 
-  - it: should use the configured health check port
+  - it: should use the health check port and path configured for the app
     set:
       gcp.healthCheck.enabled: true
-      gcp.healthCheck.port: 9090
+      applications.feed.gcp.healthCheck:
+        port: 9090
+        path: /actuator/health/readiness
+    documentIndex: 1
     asserts:
       - equal:
-          path: spec.default.config.httpHealthCheck.port
-          value: 9090
+          path: spec.default.config.httpHealthCheck
+          value:
+            port: 9090
+            requestPath: /actuator/health/readiness

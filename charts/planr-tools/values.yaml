@@ -19,44 +19,6 @@ resources:
   limits: {}
   requests: {}
 
-## @section Probes
-##
-
-# startupProbe.timeoutSeconds Number of seconds after which the probe times out. Defaults to 1 second.
-startupProbe:
-  httpGet:
-    # startupProbe.httpGet.path Path to access, relative to the app's context path.
-    path: /actuator/health/liveness
-    # startupProbe.httpGet.port Name or number of the port to access on the container.
-    port: http
-  # startupProbe.failureThreshold Minimum consecutive failures for the probe to be considered failed after having succeeded.
-  failureThreshold: 60 # * 2s period = 2 minutes
-  # startupProbe.periodSeconds How often (in seconds) to perform the probe.
-  periodSeconds: 2
-
-# livenessProbe.periodSeconds How often (in seconds) to perform the probe. Default to 10 seconds.
-# livenessProbe.timeoutSeconds Number of seconds after which the probe times out. Defaults to 1 second.
-livenessProbe:
-  httpGet:
-    # livenessProbe.httpGet.path Path to access, relative to the app's context path.
-    path: /actuator/health/liveness
-    # livenessProbe.httpGet.port Name or number of the port to access on the container.
-    port: http
-  # livenessProbe.initialDelaySeconds Number of seconds after the container has started before liveness probes are initiated.
-  initialDelaySeconds: 15
-  # livenessProbe.failureThreshold Minimum consecutive failures for the probe to be considered failed after having succeeded.
-  failureThreshold: 12 # * 10s period = 2 minutes
-
-# readinessProbe.failureThreshold Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3.
-# readinessProbe.periodSeconds How often (in seconds) to perform the probe. Default to 10 seconds.
-# readinessProbe.timeoutSeconds Number of seconds after which the probe times out. Defaults to 1 second.
-readinessProbe:
-  httpGet:
-    # readinessProbe.httpGet.path Path to access, relative to the app's context path.
-    path: /actuator/health/readiness
-    # readinessProbe.httpGet.port Name or number of the port to access on the container.
-    port: http
-
 serviceAccount:
   create: false
   automount: true
@@ -112,6 +74,29 @@ applications:
     # applications.*.exposure.path Path the app is exposed and served at (servlet context path)
     exposure:
       path: /document-creator
+    # applications.*.startupProbe, livenessProbe, readinessProbe Probes of the app. HTTP paths include the context path (exposure.path).
+    startupProbe:
+      httpGet:
+        path: /document-creator/actuator/health/liveness
+        port: http
+      failureThreshold: 60 # * 2s period = 2 minutes
+      periodSeconds: 2
+    livenessProbe:
+      httpGet:
+        path: /document-creator/actuator/health/liveness
+        port: http
+      initialDelaySeconds: 15
+      failureThreshold: 12 # * 10s period = 2 minutes
+    readinessProbe:
+      httpGet:
+        path: /document-creator/actuator/health/readiness
+        port: http
+    # applications.*.gcp.healthCheck.path HTTP path for the GCP Health Check, including the context path
+    # applications.*.gcp.healthCheck.port Port for the GCP Health Check, defaults to the app's serving port
+    # applications.*.gcp.healthCheck.portName Name of the port for the GCP Health Check. Cannot be used with network endpoint groups as backend.
+    gcp:
+      healthCheck:
+        path: /document-creator/actuator/health/readiness
     env: []
     envFrom: []
     resources: {}
@@ -152,6 +137,25 @@ applications:
       loadBalancerIP:
     exposure:
       path: /feed
+    startupProbe:
+      httpGet:
+        path: /feed/actuator/health/liveness
+        port: http
+      failureThreshold: 60 # * 2s period = 2 minutes
+      periodSeconds: 2
+    livenessProbe:
+      httpGet:
+        path: /feed/actuator/health/liveness
+        port: http
+      initialDelaySeconds: 15
+      failureThreshold: 12 # * 10s period = 2 minutes
+    readinessProbe:
+      httpGet:
+        path: /feed/actuator/health/readiness
+        port: http
+    gcp:
+      healthCheck:
+        path: /feed/actuator/health/readiness
     env: []
     envFrom: []
     resources: {}
@@ -194,6 +198,25 @@ applications:
       loadBalancerIP:
     exposure:
       path: /
+    startupProbe:
+      httpGet:
+        path: /actuator/health/liveness
+        port: http
+      failureThreshold: 60 # * 2s period = 2 minutes
+      periodSeconds: 2
+    livenessProbe:
+      httpGet:
+        path: /actuator/health/liveness
+        port: http
+      initialDelaySeconds: 15
+      failureThreshold: 12 # * 10s period = 2 minutes
+    readinessProbe:
+      httpGet:
+        path: /actuator/health/readiness
+        port: http
+    gcp:
+      healthCheck:
+        path: /actuator/health/readiness
     env: []
     envFrom: []
     resources: {}
@@ -230,17 +253,11 @@ applications:
 gcp:
   # gcp.enabled Whether GCP resources should be enabled or not
   enabled: true
-  # gcp.healthCheck.enabled Whether the GCP Health Check resource should be deployed
-  # gcp.healthCheck.port Port for the GCP Health Check, defaults to each app's serving port
-  # gcp.healthCheck.portName Name of the port used for the GCP Health Check
-  # gcp.healthCheck.path HTTP path for the GCP Health Check, relative to the app's context path
+  # gcp.healthCheck.enabled Whether the GCP Health Check resource should be deployed. Path and port are set per app (applications.*.gcp.healthCheck).
   # gcp.healthCheck.logging Whether to enable access logging for GCP Health Check requests
   healthCheck:
     enabled: false
     logging: false
-    # note: Cannot use named port when using network endpoint group as backend.
-    # portName: http
-    path: "/actuator/health/readiness"
   # gcp.backendPolicy.enabled Whether the GCP Backend Policy resource should be deployed
   # gcp.backendPolicy.logging.enabled Whether to enable access logging for GCP Backend Policy requests
   # gcp.backendPolicy.logging.sampleRate Sample rate for GCP Backend Policy logging (1-1000000)
