@@ -120,6 +120,8 @@ applications:
           name: Newsroom-Document-Creator
       server:
         port: 8080
+        # Honors the X-Forwarded-Prefix the HTTPRoute sets for the exposure path.
+        forward-headers-strategy: framework
       logging:
         path: logs
       management:
@@ -162,6 +164,8 @@ applications:
           add-mappings: true
       server:
         port: 8081
+        # Honors the X-Forwarded-Prefix the HTTPRoute sets for the exposure path.
+        forward-headers-strategy: framework
       logging:
         path: logs
       management:

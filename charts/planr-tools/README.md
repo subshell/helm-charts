@@ -33,6 +33,10 @@ The `Ingress` resource uses `pathType: ImplementationSpecific` with nginx-style 
 
 The nginx ingress controller (`ingressClassName: nginx`) satisfies both requirements and is the default. Other controllers may not be compatible. Consider using `HTTPRoute` instead if you are not using nginx.
 
+### Path prefixes
+
+Apps exposed under a path prefix (`exposure.path`, e.g. `/document-creator`) receive requests at their own root. The `HTTPRoute` passes the stripped prefix in the `X-Forwarded-Prefix` header, and document-creator and feed use it (`server.forward-headers-strategy: framework`) for redirects and their OpenAPI documentation. The `Ingress` does not set this header.
+
 ## Example values.yaml
 
 ```yaml

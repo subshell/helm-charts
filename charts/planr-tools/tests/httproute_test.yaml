@@ -68,6 +68,8 @@ tests:
                       set:
                         - name: X-Custom-Header
                           value: custom-value
+                        - name: X-Forwarded-Prefix
+                          value: /document-creator
                 matches:
                   - path:
                       type: PathPrefix
@@ -86,6 +88,8 @@ tests:
                       set:
                         - name: X-Custom-Header
                           value: custom-value
+                        - name: X-Forwarded-Prefix
+                          value: /feed
                 matches:
                   - path:
                       type: PathPrefix
@@ -134,6 +138,11 @@ tests:
                       path:
                         type: ReplacePrefixMatch
                         replacePrefixMatch: /
+                  - type: RequestHeaderModifier
+                    requestHeaderModifier:
+                      set:
+                        - name: X-Forwarded-Prefix
+                          value: /document-creator
                 matches:
                   - path:
                       type: PathPrefix
@@ -147,6 +156,11 @@ tests:
                       path:
                         type: ReplacePrefixMatch
                         replacePrefixMatch: /
+                  - type: RequestHeaderModifier
+                    requestHeaderModifier:
+                      set:
+                        - name: X-Forwarded-Prefix
+                          value: /feed
                 matches:
                   - path:
                       type: PathPrefix
