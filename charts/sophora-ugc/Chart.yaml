@@ -19,7 +19,7 @@ version: 2.13.0
 annotations:
   artifacthub.io/changes: |
     - kind: changed
-      description: "Configuration files are mounted to `/app` as required by UGC version 6 and newer"
+      description: "Working directory of the application is now configurable. Default is set to `/app` as required by UGC version 6 and newer"
 
   artifacthub.io/links: |
     - name: Documentation for Sophora UGC

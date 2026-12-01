@@ -109,9 +109,9 @@ spec:
             {{- end }}
           volumeMounts:
             - name: logback-xml
-              mountPath: /app/config/logback
+              mountPath: {{ .Values.ugc.workingDirectory }}/config/logback
             - name: application-yml
-              mountPath: /app/config/application
+              mountPath: {{ .Values.ugc.workingDirectory }}/config/application
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           {{- with .Values.livenessProbe }}
