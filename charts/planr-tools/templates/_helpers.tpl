@@ -87,8 +87,7 @@ Component configmap name.
 {{- end }}
 
 {{/*
-Servlet context path of a component: its exposure path, empty for "/".
-The app serves its endpoints under the same path it is exposed at, so routes need no rewrite.
+Servlet context path: the exposure path, empty for "/".
 */}}
 {{- define "planr-tools.contextPath" -}}
 {{- trimSuffix "/" .exposure.path }}

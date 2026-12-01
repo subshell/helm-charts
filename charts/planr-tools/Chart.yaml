@@ -7,11 +7,11 @@ appVersion: "5.1.1"
 annotations:
   artifacthub.io/changes: |
     - kind: changed
-      description: "Apps under a path prefix serve under it (servlet context path from exposure.path). Ingress and HTTPRoute no longer rewrite paths, so redirects and the OpenAPI documentation keep the prefix. Probes and the GCP health check path include the prefix."
+      description: "Apps under a path prefix serve under it instead of having it rewritten, so redirects and the OpenAPI documentation keep it."
     - kind: changed
-      description: "The Ingress uses plain Prefix paths and no longer needs nginx regex and rewrite-target annotations."
+      description: "The Ingress no longer needs nginx regex paths and rewrite-target."
     - kind: changed
-      description: "gcp.healthCheck.port has no default anymore, so GKE checks each app on its serving port."
+      description: "gcp.healthCheck.port defaults to each app's serving port instead of 8080."
 sources:
   - https://github.com/subshell/helm-charts/tree/main/charts/planr-tools
 home: https://gitlab.com/subshell/kunden/planr-tools

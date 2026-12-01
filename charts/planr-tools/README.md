@@ -26,7 +26,7 @@ Expected keys:
 
 ### Path prefixes
 
-All three apps share one hostname and are routed by path (`exposure.path`): `/document-creator`, `/feed` and `/` for the widget. Apps under a path prefix also serve under it: the chart sets their servlet context path (`SERVER_SERVLET_CONTEXT_PATH`) to `exposure.path`. The `Ingress` and `HTTPRoute` therefore route by plain path prefix without rewriting, and redirects and the OpenAPI documentation of each app keep the prefix. Probes and the GCP health check use the same prefix.
+All apps share one hostname and are routed by `exposure.path`. Apps under a path prefix also serve under it (`SERVER_SERVLET_CONTEXT_PATH`), so routes need no rewrite, and redirects, OpenAPI documentation, probes and the GCP health check keep the prefix.
 
 ## Example values.yaml
 
