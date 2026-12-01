@@ -34,36 +34,7 @@ spec:
         - path:
             type: PathPrefix
             value: {{ $component.exposure.path | quote }}
-      {{- $path := $component.exposure.path }}
-      {{- $filters := $httpRoute.filters | default list }}
-      {{- if ne $path "/" }}
-      {{- /*
-        Strip the path prefix so apps receive requests at their own root, same as the Ingress rewrite.
-        X-Forwarded-Prefix tells them the stripped prefix, so redirects and generated URLs (e.g. the
-        OpenAPI documentation) keep it. Gateway API allows only one RequestHeaderModifier per rule,
-        so the header joins a route-level one if present.
-      */}}
-      {{- $prefixHeader := dict "name" "X-Forwarded-Prefix" "value" $path }}
-      {{- $rewrite := dict "type" "URLRewrite" "urlRewrite" (dict "path" (dict "type" "ReplacePrefixMatch" "replacePrefixMatch" "/")) }}
-      {{- $routeFilters := list }}
-      {{- $merged := false }}
-      {{- range $httpRoute.filters }}
-      {{- if and (eq .type "RequestHeaderModifier") (not $merged) }}
-      {{- $modifier := deepCopy . }}
-      {{- $_ := set $modifier.requestHeaderModifier "set" (append ($modifier.requestHeaderModifier.set | default list) $prefixHeader) }}
-      {{- $routeFilters = append $routeFilters $modifier }}
-      {{- $merged = true }}
-      {{- else }}
-      {{- $routeFilters = append $routeFilters . }}
-      {{- end }}
-      {{- end }}
-      {{- $filters = list $rewrite }}
-      {{- if not $merged }}
-      {{- $filters = append $filters (dict "type" "RequestHeaderModifier" "requestHeaderModifier" (dict "set" (list $prefixHeader))) }}
-      {{- end }}
-      {{- $filters = concat $filters $routeFilters }}
-      {{- end }}
-      {{- with $filters }}
+      {{- with $httpRoute.filters }}
       filters:
         {{- toYaml . | nindent 8 }}
       {{- end }}

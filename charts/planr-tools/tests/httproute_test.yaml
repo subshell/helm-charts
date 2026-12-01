@@ -58,18 +58,11 @@ tests:
                   - name: values-test-release-planr-tools-newsroom-document-creator
                     port: 8080
                 filters:
-                  - type: URLRewrite
-                    urlRewrite:
-                      path:
-                        type: ReplacePrefixMatch
-                        replacePrefixMatch: /
                   - type: RequestHeaderModifier
                     requestHeaderModifier:
                       set:
                         - name: X-Custom-Header
                           value: custom-value
-                        - name: X-Forwarded-Prefix
-                          value: /document-creator
                 matches:
                   - path:
                       type: PathPrefix
@@ -78,18 +71,11 @@ tests:
                   - name: values-test-release-planr-tools-newsroom-feed
                     port: 8081
                 filters:
-                  - type: URLRewrite
-                    urlRewrite:
-                      path:
-                        type: ReplacePrefixMatch
-                        replacePrefixMatch: /
                   - type: RequestHeaderModifier
                     requestHeaderModifier:
                       set:
                         - name: X-Custom-Header
                           value: custom-value
-                        - name: X-Forwarded-Prefix
-                          value: /feed
                 matches:
                   - path:
                       type: PathPrefix
@@ -132,17 +118,6 @@ tests:
               - backendRefs:
                   - name: values-test-release-planr-tools-newsroom-document-creator
                     port: 8080
-                filters:
-                  - type: URLRewrite
-                    urlRewrite:
-                      path:
-                        type: ReplacePrefixMatch
-                        replacePrefixMatch: /
-                  - type: RequestHeaderModifier
-                    requestHeaderModifier:
-                      set:
-                        - name: X-Forwarded-Prefix
-                          value: /document-creator
                 matches:
                   - path:
                       type: PathPrefix
@@ -150,17 +125,6 @@ tests:
               - backendRefs:
                   - name: values-test-release-planr-tools-newsroom-feed
                     port: 8081
-                filters:
-                  - type: URLRewrite
-                    urlRewrite:
-                      path:
-                        type: ReplacePrefixMatch
-                        replacePrefixMatch: /
-                  - type: RequestHeaderModifier
-                    requestHeaderModifier:
-                      set:
-                        - name: X-Forwarded-Prefix
-                          value: /feed
                 matches:
                   - path:
                       type: PathPrefix

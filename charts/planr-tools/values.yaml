@@ -109,6 +109,7 @@ applications:
       port: 8080
       targetPort: 8080
       loadBalancerIP:
+    # applications.*.exposure.path Path the app is exposed at. Apps other than "/" also serve under it (servlet context path), so routes need no rewrite.
     exposure:
       path: /document-creator
     env: []
@@ -120,8 +121,6 @@ applications:
           name: Newsroom-Document-Creator
       server:
         port: 8080
-        # Honors the X-Forwarded-Prefix the HTTPRoute sets for the exposure path.
-        forward-headers-strategy: framework
       logging:
         path: logs
       management:
@@ -164,8 +163,6 @@ applications:
           add-mappings: true
       server:
         port: 8081
-        # Honors the X-Forwarded-Prefix the HTTPRoute sets for the exposure path.
-        forward-headers-strategy: framework
       logging:
         path: logs
       management:
@@ -234,14 +231,14 @@ gcp:
   # gcp.enabled Whether GCP resources should be enabled or not
   enabled: true
   # gcp.healthCheck.enabled Whether the GCP Health Check resource should be deployed
-  # gcp.healthCheck.port Number of the port used for the GCP Health Check
+  # gcp.healthCheck.port Number of the port used for the GCP Health Check. Without it, GKE checks each app's serving port.
   # gcp.healthCheck.portName Name of the port used for the GCP Health Check
-  # gcp.healthCheck.path HTTP path GCP should use to check the application's health
+  # gcp.healthCheck.path HTTP path GCP should use to check the application's health, relative to the app's context path
   # gcp.healthCheck.logging Whether to enable access logging for GCP Health Check requests
   healthCheck:
     enabled: false
     logging: false
-    port: 8080
+    # port: 8080
     # note: Cannot use named port when using network endpoint group as backend.
     # portName: http
     path: "/actuator/health/readiness"

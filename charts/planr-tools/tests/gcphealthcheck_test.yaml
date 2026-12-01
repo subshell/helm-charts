@@ -34,10 +34,18 @@ tests:
           apiVersion: networking.gke.io/v1
           name: values-test-release-planr-tools-newsroom-widget
           any: true
-      - equal:
+      - notExists:
           path: spec.default.config.httpHealthCheck.port
-          value: 8080
-      - equal:
+      - documentIndex: 0
+        equal:
+          path: spec.default.config.httpHealthCheck.requestPath
+          value: /document-creator/actuator/health/readiness
+      - documentIndex: 1
+        equal:
+          path: spec.default.config.httpHealthCheck.requestPath
+          value: /feed/actuator/health/readiness
+      - documentIndex: 2
+        equal:
           path: spec.default.config.httpHealthCheck.requestPath
           value: /actuator/health/readiness
       - documentIndex: 0
@@ -73,3 +81,12 @@ tests:
       - hasDocuments:
           count: 2
       - notFailedTemplate: {}
+
+  - it: should use the configured health check port
+    set:
+      gcp.healthCheck.enabled: true
+      gcp.healthCheck.port: 9090
+    asserts:
+      - equal:
+          path: spec.default.config.httpHealthCheck.port
+          value: 9090

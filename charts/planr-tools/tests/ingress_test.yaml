@@ -10,7 +10,7 @@ tests:
       - hasDocuments:
           count: 0
 
-  - it: should create ingress with nginx annotations and regex paths
+  - it: should create ingress with prefix paths and no rewrite
     release:
       name: values-test-release
     values:
@@ -23,47 +23,43 @@ tests:
           apiVersion: networking.k8s.io/v1
           name: values-test-release-planr-tools
       - equal:
-          path: metadata.annotations["nginx.ingress.kubernetes.io/use-regex"]
-          value: "true"
+          path: metadata.annotations
+          value:
+            example.com/test: "true"
       - equal:
-          path: metadata.annotations["nginx.ingress.kubernetes.io/rewrite-target"]
-          value: /$2
-      - equal:
-          path: metadata.annotations["example.com/test"]
-          value: "true"
-      - equal:
-          path: spec.rules[0].http.paths[0].path
-          value: "/document-creator(/|$)(.*)"
-      - equal:
-          path: spec.rules[0].http.paths[1].path
-          value: "/feed(/|$)(.*)"
-      - equal:
-          path: spec.rules[0].http.paths[2].path
-          value: "/()(.*)"
-      - equal:
-          path: spec.rules[0].http.paths[0].backend.service.name
-          value: values-test-release-planr-tools-newsroom-document-creator
-      - equal:
-          path: spec.rules[0].http.paths[1].backend.service.name
-          value: values-test-release-planr-tools-newsroom-feed
-      - equal:
-          path: spec.rules[0].http.paths[2].backend.service.name
-          value: values-test-release-planr-tools-newsroom-widget
-      - equal:
-          path: spec.rules[0].http.paths[0].pathType
-          value: ImplementationSpecific
+          path: spec.rules[0].http.paths
+          value:
+            - path: /document-creator
+              pathType: Prefix
+              backend:
+                service:
+                  name: values-test-release-planr-tools-newsroom-document-creator
+                  port:
+                    number: 8080
+            - path: /feed
+              pathType: Prefix
+              backend:
+                service:
+                  name: values-test-release-planr-tools-newsroom-feed
+                  port:
+                    number: 8081
+            - path: /
+              pathType: Prefix
+              backend:
+                service:
+                  name: values-test-release-planr-tools-newsroom-widget
+                  port:
+                    number: 8082
       - notFailedTemplate: {}
 
-  - it: should not emit nginx annotations for non-nginx ingress class
+  - it: should omit annotations when none are configured
     release:
       name: values-test-release
     values:
       - ./values/ingress.yaml
     set:
-      ingress.ingressClassName: traefik
+      ingress.annotations: null
     asserts:
       - notExists:
-          path: metadata.annotations["nginx.ingress.kubernetes.io/use-regex"]
-      - notExists:
-          path: metadata.annotations["nginx.ingress.kubernetes.io/rewrite-target"]
+          path: metadata.annotations
       - notFailedTemplate: {}

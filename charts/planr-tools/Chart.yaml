@@ -2,12 +2,16 @@ apiVersion: v2
 name: planr-tools
 description: A Helm chart for deploying the planr-tools applications
 type: application
-version: 1.6.1
+version: 2.0.0
 appVersion: "5.1.1"
 annotations:
   artifacthub.io/changes: |
-    - kind: fixed
-      description: "The HTTPRoute sets X-Forwarded-Prefix for apps exposed under a path prefix, and document-creator and feed honor it, so their redirects and OpenAPI documentation keep the prefix."
+    - kind: changed
+      description: "Apps under a path prefix serve under it (servlet context path from exposure.path). Ingress and HTTPRoute no longer rewrite paths, so redirects and the OpenAPI documentation keep the prefix. Probes and the GCP health check path include the prefix."
+    - kind: changed
+      description: "The Ingress uses plain Prefix paths and no longer needs nginx regex and rewrite-target annotations."
+    - kind: changed
+      description: "gcp.healthCheck.port has no default anymore, so GKE checks each app on its serving port."
 sources:
   - https://github.com/subshell/helm-charts/tree/main/charts/planr-tools
 home: https://gitlab.com/subshell/kunden/planr-tools
