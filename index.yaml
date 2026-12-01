@@ -1029,6 +1029,27 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: "Apps under a path prefix serve under it instead of having it rewritten, so redirects and the OpenAPI documentation keep it."
+        - kind: changed
+          description: "The Ingress no longer needs nginx regex paths and rewrite-target."
+        - kind: changed
+          description: "Probes and the GCP health check path and port are set per app (applications.*), so each app has its own paths and port."
+    apiVersion: v2
+    appVersion: 5.1.1
+    created: "2026-12-01T12:29:23.1880963Z"
+    description: A Helm chart for deploying the planr-tools applications
+    digest: e8d0f546d04790e8a48987eed4688a66c93232385e12f1fcc9faacdf8d320341
+    home: https://gitlab.com/subshell/kunden/planr-tools
+    name: planr-tools
+    sources:
+    - https://github.com/subshell/helm-charts/tree/main/charts/planr-tools
+    type: application
+    urls:
+    - https://github.com/subshell/helm-charts/releases/download/planr-tools-2.0.0/planr-tools-2.0.0.tgz
+    version: 2.0.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           description: "The probes (startup, readiness, liveness) are now fully configurable and use subshell best practice defaults."
     apiVersion: v2
     appVersion: 5.1.1
@@ -9053,4 +9074,4 @@ entries:
     urls:
     - https://github.com/subshell/helm-charts/releases/download/sophora-youtube-connector-1.0.0/sophora-youtube-connector-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-27T12:37:07.584058105Z"
+generated: "2026-12-01T12:29:23.188608123Z"
