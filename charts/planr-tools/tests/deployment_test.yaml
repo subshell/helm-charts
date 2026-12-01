@@ -57,9 +57,41 @@ tests:
           path: spec.template.spec.containers[0].ports[0].containerPort
           value: 8082
 
-  - it: all deployments should have liveness and readiness probes
+  - it: apps under a path prefix should serve and probe under it
     documentIndex: 0
     asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SERVER_SERVLET_CONTEXT_PATH
+            value: /document-creator
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.path
+          value: /document-creator/actuator/health/liveness
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.path
+          value: /document-creator/actuator/health/readiness
+      - equal:
+          path: spec.template.spec.containers[0].startupProbe.httpGet.path
+          value: /document-creator/actuator/health/liveness
+
+  - it: feed should serve under its path prefix
+    documentIndex: 1
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SERVER_SERVLET_CONTEXT_PATH
+            value: /feed
+
+  - it: an app at the root should have no context path and unprefixed probes
+    documentIndex: 2
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SERVER_SERVLET_CONTEXT_PATH
+          any: true
       - equal:
           path: spec.template.spec.containers[0].livenessProbe.httpGet.path
           value: /actuator/health/liveness
@@ -69,6 +101,32 @@ tests:
       - equal:
           path: spec.template.spec.containers[0].startupProbe.httpGet.path
           value: /actuator/health/liveness
+
+  - it: should ignore a trailing slash in the exposure path
+    documentIndex: 1
+    set:
+      applications.feed.exposure.path: /feed/
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SERVER_SERVLET_CONTEXT_PATH
+            value: /feed
+
+  - it: should use configured probes as they are, e.g. on a separate management port
+    documentIndex: 1
+    set:
+      applications.feed.readinessProbe:
+        httpGet:
+          path: /actuator/health/readiness
+          port: 9090
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe
+          value:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 9090
 
   - it: should mount the application config
     documentIndex: 0

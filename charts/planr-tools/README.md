@@ -24,14 +24,9 @@ Expected keys:
 - `username` — Sophora CMS username
 - `password` — Sophora CMS password
 
-### Ingress controller requirements
+### Path prefixes
 
-The `Ingress` resource uses `pathType: ImplementationSpecific` with nginx-style regex paths and a `rewrite-target` annotation to strip path prefixes before forwarding to each app. This requires an ingress controller that:
-
-- Supports regex matching for `pathType: ImplementationSpecific`
-- Supports `nginx.ingress.kubernetes.io/rewrite-target` with capture groups
-
-The nginx ingress controller (`ingressClassName: nginx`) satisfies both requirements and is the default. Other controllers may not be compatible. Consider using `HTTPRoute` instead if you are not using nginx.
+All apps share one hostname and are routed by `exposure.path`. Apps under a path prefix also serve under it (`SERVER_SERVLET_CONTEXT_PATH`), so routes need no rewrite, and redirects and the OpenAPI documentation keep the prefix. Probes and the GCP health check are set per app and include the prefix in their paths.
 
 ## Example values.yaml
 

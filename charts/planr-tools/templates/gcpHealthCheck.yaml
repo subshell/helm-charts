@@ -4,6 +4,7 @@
 {{- if $component.enabled }}
 {{- $fullName := include "planr-tools.componentFullname" (dict "root" $ "component" $component) -}}
 {{- $labels := include "planr-tools.labels" (dict "root" $ "component" $component) }}
+{{- $healthCheck := dig "gcp" "healthCheck" dict $component }}
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
@@ -16,13 +17,13 @@ spec:
     config:
       type: HTTP
       httpHealthCheck:
-        {{- with $.Values.gcp.healthCheck.port }}
+        {{- with $healthCheck.port }}
         port: {{ . }}
         {{- end }}
-        {{- with $.Values.gcp.healthCheck.portName }}
+        {{- with $healthCheck.portName }}
         portName: {{ . | quote }}
         {{- end }}
-        requestPath: {{ $.Values.gcp.healthCheck.path | quote }}
+        requestPath: {{ required (printf "applications.%s.gcp.healthCheck.path is required" $appKey) $healthCheck.path | quote }}
     logConfig:
       enabled: {{ $.Values.gcp.healthCheck.logging }}
   targetRef:

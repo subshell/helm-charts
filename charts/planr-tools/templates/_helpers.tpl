@@ -87,6 +87,13 @@ Component configmap name.
 {{- end }}
 
 {{/*
+Servlet context path: the exposure path, empty for "/".
+*/}}
+{{- define "planr-tools.contextPath" -}}
+{{- trimSuffix "/" .exposure.path }}
+{{- end }}
+
+{{/*
 Config checksum.
 Computed from the fully rendered application.yml (after tpl), not the raw config map,
 so that changes to values referenced inside config templates also trigger pod restarts.

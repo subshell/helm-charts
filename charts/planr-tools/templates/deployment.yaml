@@ -2,6 +2,7 @@
 {{- range $appKey := (include "planr-tools.app-keys" $root | fromYaml).keys }}
 {{- $component := index $root.Values.applications $appKey }}
 {{- if $component.enabled }}
+{{- $contextPath := include "planr-tools.contextPath" $component }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -43,6 +44,10 @@ spec:
           env:
             - name: JAVA_OPTS
               value: {{ $root.Values.javaOptions | quote }}
+            {{- if $contextPath }}
+            - name: SERVER_SERVLET_CONTEXT_PATH
+              value: {{ $contextPath | quote }}
+            {{- end }}
             {{- with $root.Values.commonEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -62,15 +67,15 @@ spec:
             - name: http
               containerPort: {{ $component.service.targetPort }}
               protocol: TCP
-          {{- with $root.Values.startupProbe }}
+          {{- with $component.startupProbe }}
           startupProbe:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with $root.Values.livenessProbe }}
+          {{- with $component.livenessProbe }}
           livenessProbe:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with $root.Values.readinessProbe }}
+          {{- with $component.readinessProbe }}
           readinessProbe:
             {{- toYaml . | nindent 12 }}
           {{- end }}

@@ -2,12 +2,16 @@ apiVersion: v2
 name: planr-tools
 description: A Helm chart for deploying the planr-tools applications
 type: application
-version: 1.6.0
+version: 2.0.0
 appVersion: "5.1.1"
 annotations:
   artifacthub.io/changes: |
     - kind: changed
-      description: "The probes (startup, readiness, liveness) are now fully configurable and use subshell best practice defaults."
+      description: "Apps under a path prefix serve under it instead of having it rewritten, so redirects and the OpenAPI documentation keep it."
+    - kind: changed
+      description: "The Ingress no longer needs nginx regex paths and rewrite-target."
+    - kind: changed
+      description: "Probes and the GCP health check path and port are set per app (applications.*), so each app has its own paths and port."
 sources:
   - https://github.com/subshell/helm-charts/tree/main/charts/planr-tools
 home: https://gitlab.com/subshell/kunden/planr-tools

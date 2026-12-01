@@ -34,19 +34,9 @@ spec:
         - path:
             type: PathPrefix
             value: {{ $component.exposure.path | quote }}
-      {{- if or (ne $component.exposure.path "/") $httpRoute.filters }}
+      {{- with $httpRoute.filters }}
       filters:
-        {{- if ne $component.exposure.path "/" }}
-        {{/* Strip the path prefix so apps receive requests at their own root, same as the Ingress rewrite. */}}
-        - type: URLRewrite
-          urlRewrite:
-            path:
-              type: ReplacePrefixMatch
-              replacePrefixMatch: /
-        {{- end }}
-        {{- with $httpRoute.filters }}
-      {{- toYaml . | nindent 8 }}
-      {{- end }}
+        {{- toYaml . | nindent 8 }}
       {{- end }}
   {{- end }}
   {{- end }}
