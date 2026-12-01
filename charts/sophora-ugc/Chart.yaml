@@ -15,11 +15,11 @@ type: application
 # This is the chart version. This version number should be incremented each time you make changes
 # to the chart and its templates, including the app version.
 # Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 2.12.1
+version: 2.13.0
 annotations:
   artifacthub.io/changes: |
-    - kind: added
-      description: "Environment variables for Sophora Client Server Connection username and password"
+    - kind: changed
+      description: "Configuration files are mounted to `/app` as required by UGC version 6 and newer"
 
   artifacthub.io/links: |
     - name: Documentation for Sophora UGC
@@ -29,7 +29,7 @@ annotations:
 # incremented each time you make changes to the application. Versions are not expected to
 # follow Semantic Versioning. They should reflect the version the application is using.
 # It is recommended to use it with quotes.
-appVersion: '4.8.0'
+appVersion: '6.0.0'
 
 # A list of URLs to source code for this project
 sources:
