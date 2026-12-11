@@ -1,0 +1,25 @@
+suite: test prometheusrule
+templates:
+  - prometheusrule.yaml
+tests:
+  - it: should not create a prometheusrule by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should use the main container name in the SophoraServerOffline alert
+    set:
+      prometheusRule.enabled: true
+      containerName: custom-main
+    asserts:
+      - matchRegex:
+          path: spec.groups[0].rules[0].expr
+          pattern: 'container="custom-main"'
+
+  - it: should use the default main container name in the SophoraServerOffline alert
+    set:
+      prometheusRule.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.groups[0].rules[0].expr
+          pattern: 'container="sophora-server"'

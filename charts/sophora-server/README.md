@@ -240,6 +240,16 @@ sophora.persistence.postgres.port=5432
 
 ## Notable Changes
 
+### 3.11.0
+
+The name of the main container can now be overridden with the value `containerName`.
+It defaults to the chart name (or `nameOverride`) and only affects the main container.
+If you override it, update external tooling that references the container name, e.g. `kubectl logs/exec -c` commands and Prometheus `container` filters.
+
+```yaml
+containerName: my-sophora-server
+```
+
 ### 3.8.6
 
 Removes an invalid document separator when using `gcp.backendPolicy.enabled`:true
