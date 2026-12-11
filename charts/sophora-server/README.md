@@ -250,6 +250,8 @@ If you override it, update external tooling that references the container name, 
 containerName: my-sophora-server
 ```
 
+The main container is annotated with `kubectl.kubernetes.io/default-container`, so `kubectl exec` and `kubectl logs` target it without `-c`.
+
 ### 3.8.6
 
 Removes an invalid document separator when using `gcp.backendPolicy.enabled`:true

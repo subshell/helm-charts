@@ -38,3 +38,17 @@ tests:
       - equal:
           path: spec.template.metadata.labels["app.kubernetes.io/name"]
           value: my-name
+
+  - it: should annotate the main container as the default container
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["kubectl.kubernetes.io/default-container"]
+          value: sophora-server
+
+  - it: should keep the default-container annotation in sync with containerName
+    set:
+      containerName: custom-main
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["kubectl.kubernetes.io/default-container"]
+          value: custom-main

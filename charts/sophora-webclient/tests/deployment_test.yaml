@@ -29,3 +29,30 @@ tests:
       - equal:
           path: spec.template.spec.containers[0].name
           value: custom-main
+
+  - it: should annotate the main container as the default container
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      webclient.configuration.foo: bar
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["kubectl.kubernetes.io/default-container"]
+          value: webclient
+
+  - it: should keep the default-container annotation in sync with containerName
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      webclient.configuration.foo: bar
+      containerName: custom-main
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["kubectl.kubernetes.io/default-container"]
+          value: custom-main
