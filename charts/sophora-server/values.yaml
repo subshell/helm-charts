@@ -4,6 +4,9 @@ replicaCount: 1
 nameOverride: ""
 fullnameOverride: ""
 
+# containerName overrides the name of the main container. Defaults to the chart name (or nameOverride).
+containerName: ""
+
 image:
   repository: container.subshell.com/sophora/sophora-server
   pullPolicy: IfNotPresent

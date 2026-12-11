@@ -1,0 +1,54 @@
+suite: test deployment container name
+templates:
+  - deployment.yaml
+  - configmap.yaml
+tests:
+  - it: should use contentapi as the main container name by default
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].name
+          value: contentapi
+
+  - it: should allow overriding the main container name
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      containerName: custom-main
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].name
+          value: custom-main
+
+  - it: should annotate the main container as the default container
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["kubectl.kubernetes.io/default-container"]
+          value: contentapi
+
+  - it: should keep the default-container annotation in sync with containerName
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      containerName: custom-main
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["kubectl.kubernetes.io/default-container"]
+          value: custom-main

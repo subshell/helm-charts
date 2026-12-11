@@ -2,11 +2,13 @@ apiVersion: v2
 name: sophora-contentapi
 description: Sophora Content API
 type: application
-version: 1.6.0
+version: 1.7.0
 annotations:
   artifacthub.io/changes: |
-    - kind: changed
-      description: "The probes (startup, readiness, liveness) are now fully configurable and use subshell best practice defaults."
+    - kind: added
+      description: "The name of the main container can now be overridden with the value containerName."
+    - kind: added
+      description: "The main container is annotated with kubectl.kubernetes.io/default-container, so kubectl targets it by default without the -c flag."
 
 appVersion: 6.0.0
 sources:

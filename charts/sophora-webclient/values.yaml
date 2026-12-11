@@ -1,6 +1,9 @@
 nameOverride: ""
 fullnameOverride: ""
 
+# containerName overrides the name of the main container. Defaults to "webclient".
+containerName: ""
+
 image:
   name: container.subshell.com/sophora/sophora-webclient
   # Overrides the image tag whose default is the chart appVersion.

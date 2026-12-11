@@ -6,6 +6,13 @@ Expand the name of the chart.
 {{- end }}
 
 {{/*
+Name of the main container. Defaults to the chart name (or nameOverride).
+*/}}
+{{- define "sophora-server.containerName" -}}
+{{- default (include "sophora-server.name" .) .Values.containerName | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+
+{{/*
 Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 If release name contains chart name it will be used as a full name.
