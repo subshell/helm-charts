@@ -9,6 +9,9 @@ downloadViaS3Image:
   tag: "0.1.0"
   pullPolicy: IfNotPresent
 
+statefulSet:
+  replicas: 1
+
 nodeSelector: {}
 imagePullSecrets: []
 nameOverride: ""
