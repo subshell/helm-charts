@@ -5,10 +5,10 @@ metadata:
   labels:
   {{- include "sophora-importer.labels" . | nindent 4 }}
 spec:
-  {{- if gt (int .Values.statefulSet.replicas) 1 }}
-  {{- fail "statefulSet.replicas must not be greater than 1" }}
+  {{- if gt (int .Values.replicaCount) 1 }}
+  {{- fail "replicaCount must not be greater than 1" }}
   {{- end }}
-  replicas: {{ .Values.statefulSet.replicas }}
+  replicas: {{ .Values.replicaCount }}
   serviceName: {{ include "sophora-importer.fullname" . }}
   selector:
     matchLabels:

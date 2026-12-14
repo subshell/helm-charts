@@ -13,7 +13,7 @@ tests:
           value: 1
   - it: should allow 0 replicas
     set:
-      statefulSet.replicas: 0
+      replicaCount: 0
     template: statefulset.yaml
     asserts:
       - equal:
@@ -21,15 +21,15 @@ tests:
           value: 0
   - it: should fail if replicas is 2
     set:
-      statefulSet.replicas: 2
+      replicaCount: 2
     template: statefulset.yaml
     asserts:
       - failedTemplate:
-          errorMessage: statefulSet.replicas must not be greater than 1
+          errorMessage: replicaCount must not be greater than 1
   - it: should fail if replicas is much greater than 1
     set:
-      statefulSet.replicas: 10
+      replicaCount: 10
     template: statefulset.yaml
     asserts:
       - failedTemplate:
-          errorMessage: statefulSet.replicas must not be greater than 1
+          errorMessage: replicaCount must not be greater than 1

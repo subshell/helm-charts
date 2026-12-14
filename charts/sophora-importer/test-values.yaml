@@ -2,8 +2,7 @@ image:
   pullPolicy: Always
   tag: "4.0.0"
 
-statefulSet:
-  replicas: 0
+replicaCount: 0
 
 nameOverride: "test-importer"
 javaOptions: "-XX:MinRAMPercentage=50.0 -XX:MaxRAMPercentage=90.0 -XX:+AlwaysPreTouch"
