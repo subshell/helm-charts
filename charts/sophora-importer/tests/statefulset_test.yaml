@@ -1,0 +1,35 @@
+suite: test statefulset
+templates:
+  - statefulset.yaml
+  - configmap.yaml
+tests:
+  - it: should default to 1 replica
+    template: statefulset.yaml
+    asserts:
+      - isKind:
+          of: StatefulSet
+      - equal:
+          path: spec.replicas
+          value: 1
+  - it: should allow 0 replicas
+    set:
+      replicaCount: 0
+    template: statefulset.yaml
+    asserts:
+      - equal:
+          path: spec.replicas
+          value: 0
+  - it: should fail if replicas is 2
+    set:
+      replicaCount: 2
+    template: statefulset.yaml
+    asserts:
+      - failedTemplate:
+          errorMessage: replicaCount must not be greater than 1
+  - it: should fail if replicas is much greater than 1
+    set:
+      replicaCount: 10
+    template: statefulset.yaml
+    asserts:
+      - failedTemplate:
+          errorMessage: replicaCount must not be greater than 1
