@@ -10,6 +10,9 @@ imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
 
+# containerName overrides the name of the main container. Defaults to the chart name.
+containerName: ""
+
 # - (object) k8s Pod host aliases which will be used to generate the /etc/hosts file
 hostAliases:
 

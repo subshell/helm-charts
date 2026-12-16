@@ -24,8 +24,14 @@ You can use the following values to customize the deployment
 | `webclient.configuration`                   | The Sophora webclient `application.yml` file                               |                                                 | **yes**  |
 | `ingress.hosts`                             | An array of ingress hosts                                                  |                                                 | **yes**  |
 | `ingress.annotations`                       | A map of additional ingress annotations                                    | `{}`                                            | no       |
+| `containerName`                             | Overrides the name of the main container                                   | `webclient`                                     | no       |
 
 ## Changelog
+
+### Version 1.12.0
+
+* Added `containerName` to override the name of the main container.
+* Annotated the main container with `kubectl.kubernetes.io/default-container`, so `kubectl exec`/`logs` need no `-c`.
 
 ### Version 1.3.0
 

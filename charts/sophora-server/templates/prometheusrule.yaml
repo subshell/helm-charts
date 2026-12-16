@@ -14,7 +14,7 @@ spec:
         {{- if $defaultRulesEnabled }}
         - alert: SophoraServerOffline
           for: 10m
-          expr: 'up{container="sophora-server", job="{{ include "sophora-server.fullname" . }}"} != 1'
+          expr: 'up{container="{{ include "sophora-server.containerName" . }}", job="{{ include "sophora-server.fullname" . }}"} != 1'
           labels:
             severity: {{ $highSeverity }}
             namespace: "{{ .Release.Namespace }}"

@@ -1,6 +1,9 @@
 nameOverride: ""
 fullnameOverride: ""
 
+# containerName overrides the name of the main container. Defaults to "contentapi".
+containerName: ""
+
 image:
   repository: container.subshell.com/sophora/contentapi
   pullPolicy: IfNotPresent

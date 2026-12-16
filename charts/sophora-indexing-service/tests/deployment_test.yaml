@@ -1,0 +1,77 @@
+suite: test deployment container name
+templates:
+  - deployment.yaml
+  - sisi-config.yaml
+tests:
+  - it: should use the chart name as the main container name by default
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      redis.authentication.secret.name: redis-secret
+      sisi.configuration.foo: bar
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].name
+          value: sophora-indexing-service
+
+  - it: should not change the main container name when nameOverride is set
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      redis.authentication.secret.name: redis-secret
+      sisi.configuration.foo: bar
+      nameOverride: my-name
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].name
+          value: sophora-indexing-service
+
+  - it: should allow overriding the main container name
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      redis.authentication.secret.name: redis-secret
+      sisi.configuration.foo: bar
+      containerName: custom-main
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].name
+          value: custom-main
+
+  - it: should annotate the main container as the default container
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      redis.authentication.secret.name: redis-secret
+      sisi.configuration.foo: bar
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["kubectl.kubernetes.io/default-container"]
+          value: sophora-indexing-service
+
+  - it: should keep the default-container annotation in sync with containerName
+    documentSelector:
+      path: kind
+      value: Deployment
+      skipEmptyTemplates: true
+    set:
+      sophora.authentication.secret.name: test-secret
+      redis.authentication.secret.name: redis-secret
+      sisi.configuration.foo: bar
+      containerName: custom-main
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["kubectl.kubernetes.io/default-container"]
+          value: custom-main
