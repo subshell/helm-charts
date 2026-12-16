@@ -1,0 +1,37 @@
+suite: gcp health check
+templates:
+  - gcpHealthCheck.yaml
+tests:
+  - it: should not create by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should render health check policy when enabled
+    release:
+      name: values-test-release
+    set:
+      gcp.enabled: true
+      gcp.healthCheck.enabled: true
+    asserts:
+      - hasDocuments:
+          count: 1
+      - isKind:
+          of: HealthCheckPolicy
+      - equal:
+          path: spec.default
+          value:
+            config:
+              type: HTTP
+              httpHealthCheck:
+                port: 80
+                requestPath: /
+            logConfig:
+              enabled: false
+      - equal:
+          path: spec.targetRef
+          value:
+            group: ""
+            kind: Service
+            name: values-test-release-sophora-microfrontend-demo
+      - notFailedTemplate: {}
