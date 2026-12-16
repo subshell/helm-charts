@@ -5724,6 +5724,22 @@ entries:
     - https://github.com/subshell/helm-charts/releases/download/sophora-metadata-supplier-1.0.0/sophora-metadata-supplier-1.0.0.tgz
     version: 1.0.0
   sophora-microfrontend-demo:
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
+          description: "Added support for GCP GCPBackendPolicy and HealthCheckPolicy resources"
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-16T12:34:32.754488287Z"
+    description: A lightweight nginx chart for the Sophora Microfrontend Demo
+    digest: 8a9919f223e588205eefec5b24d98a30651bf0fef786e0bda75b3339cf0d2427
+    name: sophora-microfrontend-demo
+    sources:
+    - https://github.com/subshell/helm-charts/tree/main/charts/sophora-microfrontend-demo
+    type: application
+    urls:
+    - https://github.com/subshell/helm-charts/releases/download/sophora-microfrontend-demo-1.1.0/sophora-microfrontend-demo-1.1.0.tgz
+    version: 1.1.0
   - apiVersion: v2
     appVersion: 1.0.0
     created: "2026-11-13T13:15:45.631515959Z"
@@ -9113,4 +9129,4 @@ entries:
     urls:
     - https://github.com/subshell/helm-charts/releases/download/sophora-youtube-connector-1.0.0/sophora-youtube-connector-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-14T15:38:55.341805455Z"
+generated: "2026-12-16T12:34:32.755199314Z"
